@@ -142,7 +142,6 @@ func main() {
 			}
 
 			rating := doc.Find("#average-rating-info")
-			fmt.Println(rating.Text())
 			rat := strings.Split(strings.TrimSpace(rating.Text()), " ")
 			if len(rat) > 0 {
 				data.StarRating = rat[0]
@@ -156,7 +155,6 @@ func main() {
 			}
 
 		}
-		fmt.Println(fmt.Sprintf(conf.ReviewUrl, data.ItemID))
 		request.NewRequest(fmt.Sprintf(conf.ReviewUrl, data.ItemID), onRequest)
 
 		jsonBytes, err := json.MarshalIndent(data, "", "  ")
